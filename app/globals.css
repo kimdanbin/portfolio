@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
-/* 색은 아래 다섯 줄만 바꾸면 사이트 전체가 바뀐다 */
+/* 색은 아래 여섯 줄만 바꾸면 사이트 전체가 바뀐다 */
 @theme {
   --color-paper: #f7f5f0; /* 배경 */
   --color-ink: #1f2328; /* 제목·강조 글자 */
   --color-body: #4a4f57; /* 본문 글자 */
   --color-muted: #8a8f98; /* 날짜 같은 흐린 글자 */
   --color-accent: #2f5bd3; /* 포인트 색 */
+  --color-highlight: #ffe066; /* "본인 구현" 표시 */
   --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
 }
 

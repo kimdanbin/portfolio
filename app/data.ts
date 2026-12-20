@@ -1,4 +1,4 @@
-// 사이트에 들어가는 글은 전부 이 파일에서 고친다.
+// 이름·소개·걸어온 길·자격은 이 파일에서, 프로젝트는 app/projects.ts에서 고친다.
 // "TODO"가 붙은 곳은 아직 내용이 정해지지 않은 자리.
 
 export const profile = {
@@ -31,7 +31,7 @@ export const journey: JourneyItem[] = [
     title: "SKALA 4기 · AI 서비스 개발",
     org: "SK(주) · 대한상공회의소",
     description:
-      "AI 서비스 개발 과정. 최종 팀 프로젝트에서 ESG 보고서를 검색해 답하는 RAG 기능 등 AI 개발을 맡았습니다.",
+      "AI 서비스 개발 과정. 최종 프로젝트 Estige에서 AI API와 보고서 색인 작업, 캐시를 맡았습니다.",
     tags: ["Python", "LangChain", "LangGraph", "RAG"],
   },
   {
@@ -67,76 +67,20 @@ export const journey: JourneyItem[] = [
   },
 ];
 
-export type Project = {
+// 프로젝트 내용은 app/projects.ts에 있다.
+// 아래는 상세 페이지 없이 "그 외 프로젝트" 목록에만 한 줄로 나오는 것들.
+export type ExtraProject = {
   name: string;
   summary: string;
-  meta: string; // 과정 · 인원 · 기간
-  role: string[];
-  // TODO: 프로젝트마다 문제 해결 하나씩 채우기
-  problem?: string;
-  tags: string[];
-  github?: string;
-  image?: string; // public 폴더 안 경로. 없으면 회색 자리 표시
-};
-
-export const featured: Project[] = [
-  {
-    name: "Estige",
-    summary: "ESG 정량 실적의 추이를 분석하는 AI 대시보드",
-    meta: "SKALA 최종 프로젝트 · 팀 5명 · 2026.10 — 2026.12",
-    role: [
-      "ESG 보고서를 임베딩해 근거를 찾아 답하는 RAG 기능",
-      "질문 유형을 먼저 판단한 뒤 답변 모델을 나눠 쓰는 흐름",
-    ],
-    tags: ["Python", "RAG", "OpenAI API"],
-    github: "https://github.com/jij0128/skala-esg-dashboard",
-  },
-  {
-    name: "Travel Shooting",
-    summary: "결제한 여행에만 후기를 남길 수 있는 여행 후기 서비스의 백엔드",
-    meta: "내일배움캠프 최종 프로젝트 · 팀 4명 · 2025.01 — 2025.02",
-    role: [
-      "후기 게시글·좋아요·댓글 API",
-      "AWS S3 이미지 업로드",
-      "GitHub Actions로 EC2 자동 배포",
-    ],
-    tags: ["Java", "Spring Boot", "JPA", "AWS EC2·S3", "GitHub Actions"],
-    github: "https://github.com/kimdanbin/travel-shooting",
-  },
-  {
-    name: "픽업셔틀",
-    summary: "TODO: 한 줄 설명",
-    meta: "카카오 테크 캠퍼스 최종 프로젝트 · 팀 6명 · 2023",
-    role: ["React 프론트엔드 화면 개발"],
-    tags: ["JavaScript", "React"],
-    github: "https://github.com/Step3-kakao-tech-campus/Team12_FE",
-  },
-];
-
-export type SmallProject = {
-  name: string;
-  summary: string;
-  meta: string;
+  meta?: string; // 과정 · 기간
   github?: string;
 };
 
-export const others: SmallProject[] = [
-  {
-    name: "청년정책 안내 AI 에이전트",
-    summary: "공개 청년정책 자료를 검색해 안내하는 AI 에이전트 (개인 과제)",
-    meta: "SKALA · 2026.10",
-    github: "https://github.com/kimdanbin/skala-youth-policy-agent",
-  },
-  {
-    name: "이걸주네?",
-    summary: "AI 선물 추천 서비스, 백엔드 구현 담당",
-    meta: "SKALA 미니 프로젝트 · 2026.09",
-    github: "https://github.com/beshurl/igeoljune",
-  },
+export const extraProjects: ExtraProject[] = [
   {
     name: "요가 자세 교정 서비스",
     summary: "설문·추천 화면 프론트엔드 담당",
-    meta: "TODO: 과정·기간",
+    // TODO: 과정·기간 (PDF 자료에 없음)
   },
 ];
 
