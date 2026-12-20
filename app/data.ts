@@ -73,14 +73,16 @@ export type ExtraProject = {
   name: string;
   summary: string;
   meta?: string; // 과정 · 기간
-  github?: string;
+  link?: string; // 저장소나 논문 등 바깥 링크
 };
 
 export const extraProjects: ExtraProject[] = [
   {
-    name: "요가 자세 교정 서비스",
-    summary: "설문·추천 화면 프론트엔드 담당",
-    // TODO: 과정·기간 (PDF 자료에 없음)
+    name: "요가 자세 교정 및 맞춤 동작 추천 웹서비스",
+    summary:
+      "MediaPipe와 SVM으로 자세를 분석해 교정하고, 설문으로 맞춤 동작을 추천하는 웹서비스. 졸업 논문(제1저자). 설문·추천 화면 프론트엔드 담당",
+    meta: "한국정보처리학회 추계학술발표대회 · 2024.10",
+    link: "https://koreascience.kr/article/CFKO202433161763067.pub?&lang=ko",
   },
 ];
 

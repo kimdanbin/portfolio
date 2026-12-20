@@ -124,8 +124,8 @@ export default function Home() {
             <li key={p.name} className="py-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h4 className="font-semibold text-ink">
-                  {p.github ? (
-                    <a href={p.github} target="_blank" rel="noreferrer" className="hover:text-accent">
+                  {p.link ? (
+                    <a href={p.link} target="_blank" rel="noreferrer" className="hover:text-accent">
                       {p.name} ↗
                     </a>
                   ) : (

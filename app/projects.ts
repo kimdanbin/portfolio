@@ -444,21 +444,53 @@ export const projects: ProjectDetail[] = [
     name: "픽업셔틀",
     summary: "대학생 음료 대리 픽업 서비스",
     featured: true,
-    course: "카카오 테크 캠퍼스 1기",
-    period: "2023", // TODO: 정확한 진행 기간
+    course: "카카오 테크 캠퍼스 1기 3단계 팀 프로젝트",
+    period: "2023.09 — 2023.11",
     team: "6명 (백엔드 3·프론트 3). 본인은 프론트엔드",
     purpose:
       "배달은 부담스럽고 직접 포장하러 가기는 번거로운 대학생과, 픽업팁을 받고 음료를 대신 가져다주는 '피커'를 연결하는 서비스.",
-    role: ["React 프론트엔드 화면 개발"], // TODO: 맡은 화면 목록
-    tech: ["React"],
+    role: [
+      "메인 페이지 (상단 메뉴, 최신 공고 3개, Footer)",
+      "공고 상세 페이지 (작성자·피커, 매칭 전후 분기, 공고 삭제)",
+      "마이페이지와 학생증 업로드·인증 화면",
+    ],
+    tech: ["JavaScript", "React", "React Query", "Tailwind CSS", "MSW"],
+    status: "교육과정에서 제공한 서버에 배포해 최종 과제로 제출. 지금은 서버가 종료됨",
     repo: {
       label: "github.com/Step3-kakao-tech-campus/Team12_FE",
       url: "https://github.com/Step3-kakao-tech-campus/Team12_FE",
     },
-    // TODO: 스크린샷 (cover)
+    contribution: "본인 커밋 46건 (머지 커밋 제외 전체 577건), 2023.09.30 — 2023.11.11",
+    // TODO: 스크린샷 (cover). 팀 저장소 README에 화면 캡처가 있음
     sections: [
       {
-        title: "프로젝트에서 한 것",
+        title: "내가 만든 화면",
+        blocks: [
+          {
+            type: "dl",
+            items: [
+              {
+                term: "메인 페이지",
+                desc: "상단 내비게이션으로 공고 작성·공고 현황·마이페이지로 이동하고, 공고 현황에 올라온 가장 최근 공고 3개를 간략히 보여 줍니다. Footer도 만들었습니다.",
+              },
+              {
+                term: "공고 상세 페이지",
+                desc: [
+                  "픽업할 카페, 전달 장소, 메뉴, 픽업팁 등 공고의 상세 정보를 보여 줍니다",
+                  "작성자이고 매칭 전이면 옵션 버튼으로 공고를 삭제할 수 있고, 매칭 후에는 삭제가 막히고 수락한 피커의 정보가 나타납니다",
+                  "피커이고 매칭 전이면 픽업하기로 공고를 수락하고, 매칭 후에는 픽업하기 버튼이 비활성화됩니다",
+                ],
+              },
+              {
+                term: "마이페이지·학생증 인증",
+                desc: "학생증 인증 여부에 따라 USER / STUDENT로 나뉘는 마이페이지와, 학생증을 올려 인증을 신청하는 화면을 만들었습니다. 신청 후에는 인증 검토 중이라는 메시지를 보여 줍니다.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: "협업",
         blocks: [
           {
             type: "p",
