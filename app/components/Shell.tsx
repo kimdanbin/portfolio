@@ -36,7 +36,12 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </ul>
       </header>
 
-      <main className="pt-16 pb-24 lg:w-[58%] lg:py-24">{children}</main>
+      <main className="pt-16 pb-16 lg:w-[58%] lg:pt-24">
+        {children}
+        <footer className="mt-24 text-xs leading-relaxed text-muted">
+          Next.js와 Tailwind CSS로 만들고 Vercel로 배포했습니다.
+        </footer>
+      </main>
     </div>
   );
 }

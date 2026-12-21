@@ -13,32 +13,73 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
+// 화면 캡처가 없는 프로젝트는 이름·설명으로 만든 표지를 대신 보여 준다
+function TextCover({ project }: { project: ProjectDetail }) {
+  return (
+    <div className="relative mb-5 flex aspect-video w-full flex-col justify-end overflow-hidden rounded-lg bg-ink p-6 text-paper">
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:28px_28px]"
+      />
+      <div
+        aria-hidden
+        className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-accent/50 blur-3xl"
+      />
+      <p className="relative text-xs font-semibold tracking-widest text-paper/60">
+        {project.course}
+      </p>
+      <p className="relative mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+        {project.name}
+      </p>
+      <p className="relative mt-2 text-sm text-paper/80">{project.summary}</p>
+    </div>
+  );
+}
+
+function Highlights({ items }: { items?: string[] }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <ul className="mt-4 flex flex-wrap gap-2" aria-label="핵심 기록">
+      {items.map((h) => (
+        <li
+          key={h}
+          className="rounded-md border border-ink/10 bg-paper px-2.5 py-1 text-xs font-semibold text-ink"
+        >
+          {h}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ProjectCard({ project }: { project: ProjectDetail }) {
   return (
-    <article className="group relative rounded-2xl border border-black/5 bg-white p-6 shadow-sm transition hover:border-accent/30 hover:shadow-md">
+    <article className="group relative rounded-2xl border border-black/5 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-lg">
       {project.cover ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={project.cover}
-          alt={`${project.name} 화면`}
-          className="mb-5 aspect-video w-full rounded-lg border border-black/5 bg-white object-cover object-top"
-        />
-      ) : (
-        <div className="mb-5 flex aspect-video w-full items-center justify-center rounded-lg bg-black/5 text-sm text-muted">
-          스크린샷 자리
+        <div className="mb-5 overflow-hidden rounded-lg border border-black/5 bg-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.cover}
+            alt={`${project.name} 화면`}
+            className="aspect-video w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+          />
         </div>
+      ) : (
+        <TextCover project={project} />
       )}
       <h3 className="text-lg font-bold text-ink group-hover:text-accent">
         {/* 카드 전체를 누를 수 있게 링크를 카드 크기로 펼친다 */}
         <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0">
-          {project.name} →
+          {project.name}{" "}
+          <span className="inline-block transition group-hover:translate-x-1">→</span>
         </Link>
       </h3>
       <p className="mt-1 text-sm text-muted">
         {project.course} · {project.period}
       </p>
       <p className="mt-3">{project.summary}</p>
-      <h4 className="mt-4 text-sm font-semibold text-ink">내가 맡은 것</h4>
+      <Highlights items={project.highlights} />
+      <h4 className="mt-5 text-sm font-semibold text-ink">내가 맡은 것</h4>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
         {project.role.map((r) => (
           <li key={r}>{r}</li>
@@ -118,6 +159,7 @@ export default function Home() {
                 </span>
               </div>
               <p className="mt-1 text-sm">{p.summary}</p>
+              <Highlights items={p.highlights} />
             </li>
           ))}
           {extraProjects.map((p) => (

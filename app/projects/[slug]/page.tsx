@@ -233,6 +233,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <header className="mt-6 mb-8">
         <h2 className="text-3xl font-bold tracking-tight text-ink">{project.name}</h2>
         <p className="mt-2 text-lg">{project.summary}</p>
+        {project.highlights && (
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="핵심 기록">
+            {project.highlights.map((h) => (
+              <li
+                key={h}
+                className="rounded-md border border-ink/10 bg-white px-3 py-1.5 text-sm font-semibold text-ink"
+              >
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
         <Tags tags={project.tech} />
       </header>
 

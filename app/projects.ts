@@ -37,6 +37,7 @@ export type ProjectDetail = {
   status?: string; // 사용/운영 여부
   repo?: { label: string; url?: string; note?: string };
   contribution?: string; // 커밋·PR 수 같은 기여 기록
+  highlights?: string[]; // 카드에 크게 보여 줄 핵심 사실 (위 내용에 있는 것만)
   cover?: string; // 카드에 쓰는 대표 이미지 (public 폴더 기준 경로)
   sections: Section[];
 };
@@ -80,6 +81,7 @@ export const projects: ProjectDetail[] = [
     contribution:
       "본인 PR 39건 머지 (전체 190건), 팀원 PR 리뷰 11건. 주요 PR: #28, #52, #57, #74, #79, #82",
     cover: "/projects/estige-explanations.jpg",
+    highlights: ["PR 39건 머지", "테스트 118개", "각주 찾기 평가 24/24"],
     sections: [
       {
         title: "화면",
@@ -352,6 +354,7 @@ export const projects: ProjectDetail[] = [
     contribution:
       "본인 커밋 75건 (머지 커밋 제외 전체 432건): PosterService, S3Service, LikePosterService, CommentService, cd-test.yml",
     cover: "/projects/travel-shooting-aws.jpg",
+    highlights: ["본인 커밋 75건", "main 병합 → EC2 자동 배포"],
     sections: [
       {
         title: "배포 구성",
@@ -461,7 +464,7 @@ export const projects: ProjectDetail[] = [
       url: "https://github.com/Step3-kakao-tech-campus/Team12_FE",
     },
     contribution: "본인 커밋 46건 (머지 커밋 제외 전체 577건), 2023.09.30 — 2023.11.11",
-    // TODO: 스크린샷 (cover). 팀 저장소 README에 화면 캡처가 있음
+    highlights: ["본인 커밋 46건", "첫 팀 협업 프로젝트"],
     sections: [
       {
         title: "내가 만든 화면",
@@ -528,6 +531,7 @@ export const projects: ProjectDetail[] = [
       note: "서비스 주소 없음",
     },
     cover: "/projects/youth-policy-chat.jpg",
+    highlights: ["답변마다 참고 문서 쪽수 표시"],
     sections: [
       {
         title: "화면",
@@ -560,6 +564,7 @@ export const projects: ProjectDetail[] = [
       label: "github.com/beshurl/igeoljune",
       url: "https://github.com/beshurl/igeoljune",
     },
+    highlights: ["3일 만에 추천 흐름 전체 구현"],
     sections: [
       {
         title: "문제 해결: 추천 API를 동기 방식으로 바꾼 판단",
